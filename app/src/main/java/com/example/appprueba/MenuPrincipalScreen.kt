@@ -15,39 +15,35 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.appprueba.ui.theme.AppGreen
-import com.example.appprueba.ui.theme.AppPruebaTheme
+import androidx.navigation.NavController
 
-// 1. Define una clase de datos para el perro
-data class Dog(
+data class Perro(
     val id: Int,
     val name: String,
     val location: String,
-    val imageRes: Int // Usará el ID del drawable (ej. R.drawable.roco)
+    val imageRes: Int
 )
 
-// 2. Crea los datos de ejemplo
-// 2. Crea los datos de ejemplo
-val dummyDogList = listOf(
-    Dog(1, "Roco", "Av. 40 N°768", R.drawable.perro1),
-    Dog(2, "Teo", "Av. Siempre viva N°1203", R.drawable.perro2),
-    Dog(3, "Locki", "Edificio Vistamar N°961", R.drawable.perro3),
-    Dog(4, "Tobi", "Calle 18 N°2161", R.drawable.perro4)
+val listaPerros = listOf(
+    Perro(1, "Roco", "Av. 40 N°768", R.drawable.perro1),
+    Perro(2, "Teo", "Av. Siempre viva N°1203", R.drawable.perro2),
+    Perro(3, "Locki", "Edificio Vistamar N°961", R.drawable.perro3),
+    Perro(4, "Tobi", "Calle 18 N°2161", R.drawable.perro4)
 )
 
-// 3. Crea el Composable para la pantalla principal
+
 @Composable
-fun LostDogsScreen(modifier: Modifier = Modifier) {
+fun MenuPrincipalScreen(navController: NavController, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Título
+
         Text(
             text = "Perros Perdidos cerca tuyo",
             fontSize = 24.sp,
@@ -56,9 +52,8 @@ fun LostDogsScreen(modifier: Modifier = Modifier) {
             modifier = Modifier.padding(vertical = 16.dp)
         )
 
-        // Botón "Publicar perro"
         Button(
-            onClick = { /* TODO: Acción para publicar */ },
+            onClick = {navController.navigate("publicar_perro")},
             shape = RoundedCornerShape(12.dp),
             colors = ButtonDefaults.buttonColors(containerColor = AppGreen),
             modifier = Modifier
@@ -70,21 +65,21 @@ fun LostDogsScreen(modifier: Modifier = Modifier) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Lista de perros
+
         LazyColumn(
-            modifier = Modifier.weight(1f), // Hace que la lista ocupe el espacio disponible
+            modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            items(dummyDogList) { dog ->
-                DogListItem(dog = dog)
+            items(listaPerros) { dog ->
+                DogListItem(perro = dog)
             }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Botón "Ver en el Mapa"
+
         Button(
-            onClick = { /* TODO: Acción para ver mapa */ },
+            onClick = {navController.navigate("ver_mapa")},
             shape = RoundedCornerShape(12.dp),
             colors = ButtonDefaults.buttonColors(containerColor = AppGreen),
             modifier = Modifier
@@ -96,9 +91,8 @@ fun LostDogsScreen(modifier: Modifier = Modifier) {
     }
 }
 
-// 4. Crea el Composable para cada ítem de la lista
 @Composable
-fun DogListItem(dog: Dog, modifier: Modifier = Modifier) {
+fun DogListItem(perro: Perro, modifier: Modifier = Modifier) {
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -109,8 +103,8 @@ fun DogListItem(dog: Dog, modifier: Modifier = Modifier) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Image(
-                painter = painterResource(id = dog.imageRes),
-                contentDescription = "Foto de ${dog.name}",
+                painter = painterResource(id = perro.imageRes),
+                contentDescription = "Foto de ${perro.name}",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(60.dp)
@@ -119,13 +113,12 @@ fun DogListItem(dog: Dog, modifier: Modifier = Modifier) {
 
             Spacer(modifier = Modifier.width(16.dp))
 
-            // Nombre y Ubicación
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = dog.name,
+                    text = perro.name,
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
                     color = Color.Black,
@@ -140,7 +133,7 @@ fun DogListItem(dog: Dog, modifier: Modifier = Modifier) {
                 )
 
                 Text(
-                    text = dog.location,
+                    text = perro.location,
                     fontSize = 15.sp,
                     color = Color.Black,
                     modifier = Modifier
@@ -148,29 +141,6 @@ fun DogListItem(dog: Dog, modifier: Modifier = Modifier) {
                         .padding(start = 16.dp)
                 )
             }
-        }
-    }
-}
-
-// 5. (Opcional) Agrega un Preview para ver tu diseño
-@Preview(showBackground = true)
-@Composable
-fun LostDogsScreenPreview() {
-    AppPruebaTheme {
-        // Usa un Surface con el color de fondo para el preview
-        Surface(color = com.example.appprueba.ui.theme.AppBackground) {
-            // Reemplaza las imágenes de R.drawable por el ícono de la app
-            // SOLO PARA EL PREVIEW, ya que no puede encontrar R.drawable.roco
-            val previewDogs = listOf(
-                Dog(1, "Roco", "Av. 40 N°768", R.mipmap.ic_launcher),
-                Dog(2, "Teo", "Av. Siempre viva N°1203", R.mipmap.ic_launcher),
-                Dog(3, "Locki", "Edificio Vistamar N°961", R.mipmap.ic_launcher),
-                Dog(4, "Tobi", "Calle 18 N°2161", R.mipmap.ic_launcher)
-            )
-            // Llama a la pantalla principal, pero sin la lista real
-            // (Esta es una forma de hacerlo, o puedes crear un `LostDogsScreen`
-            // que acepte la lista como parámetro)
-            Text("El preview real se verá en el emulador. Asegúrate de tener las imágenes en drawable.")
         }
     }
 }
